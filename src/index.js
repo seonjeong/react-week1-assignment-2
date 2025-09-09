@@ -61,27 +61,26 @@ function render() {
   const [prevNum, setPrevNum] = useState2(0);
   const [prevOperator, setPrevOperator] = useState3('');
   const [prevClicked, setPrevClicked] = useState4('');
-  function handleNum(number) {
-    setNum(
-      '+,-,*,-,='.includes(prevClicked)
-        ? (prev) => (prev ? Number(`${prev}${number}`) : number)
-        : number,
-    );
-    setPrevNum(num);
-    render();
-    setPrevClicked(number);
-  }
-
-  function handleOperator(operatorSymbol) {
-    if (operatorSymbol === '=' || (prevOperator && '+,-,*,/'.includes(operatorSymbol))) {
-      setNum(operatorCacl(prevNum, num, prevOperator));
+  function handleClick(clicked) {
+    const operators = '+,-,*,/,=';
+    if (operators.includes(clicked)) {
+      if (clicked === '=' || (prevOperator && '+,-,*,/'.includes(clicked))) {
+        setNum(operatorCacl(prevNum, num, prevOperator));
+      }
+      setPrevOperator(clicked);
+      if (clicked === '=') {
+        setPrevNum(0);
+      }
+    } else {
+      setNum(
+        operators.includes(prevClicked)
+          ? (prev) => (prev ? Number(`${prev}${clicked}`) : clicked)
+          : clicked,
+      );
+      setPrevNum(num);
     }
-    setPrevOperator(operatorSymbol);
     render();
-    setPrevClicked(operatorSymbol);
-    if (operatorSymbol === '=') {
-      setPrevNum(0);
-    }
+    setPrevClicked(clicked);
   }
   const element = (
     <div>
@@ -89,14 +88,14 @@ function render() {
       <div>{num}</div>
       {
         [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((i) => (
-          <button type="button" onClick={() => handleNum(i)}>{i}</button>
+          <button type="button" onClick={() => handleClick(i)}>{i}</button>
         ))
       }
       <br />
       <br />
       {
         ['+', '-', '*', '/', '='].map((i) => (
-          <button type="button" onClick={() => handleOperator(i)}>{i}</button>
+          <button type="button" onClick={() => handleClick(i)}>{i}</button>
         ))
       }
     </div>
