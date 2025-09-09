@@ -62,11 +62,11 @@ function render() {
   const [prevOperator, setPrevOperator] = useState3('');
   const [prevClicked, setPrevClicked] = useState4('');
   function handleNum(number) {
-    if ('+,-,*,-,='.includes(prevClicked)) {
-      setNum((prev) => (prev ? Number(`${prev}${number}`) : number));
-    } else {
-      setNum(number);
-    }
+    setNum(
+      '+,-,*,-,='.includes(prevClicked)
+        ? (prev) => (prev ? Number(`${prev}${number}`) : number)
+        : number,
+    );
     setPrevNum(num);
     render();
     setPrevClicked(number);
