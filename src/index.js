@@ -78,23 +78,8 @@ function render() {
       setPrevNum(0);
     } else {
       setPrevOperator(operatorSymbol);
-      if (prevOperator) {
-        switch (operatorSymbol) {
-        case '+':
-          setNum(operatorCacl(prevNum, num, prevOperator));
-          break;
-        case '-':
-          setNum(operatorCacl(prevNum, num, prevOperator));
-          break;
-        case '*':
-          setNum(operatorCacl(prevNum, num, prevOperator));
-          break;
-        case '/':
-          setNum(operatorCacl(prevNum, num, prevOperator));
-          break;
-        default:
-          break;
-        }
+      if (prevOperator && '+,-,*,/'.includes(operatorSymbol)) {
+        setNum(operatorCacl(prevNum, num, prevOperator));
       }
     }
     render();
