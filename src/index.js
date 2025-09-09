@@ -76,12 +76,10 @@ function render() {
     if (operatorSymbol === '' || operatorSymbol === '=') {
       setNum(operatorCacl(prevNum, num, prevOperator));
       setPrevNum(0);
-    } else {
-      setPrevOperator(operatorSymbol);
-      if (prevOperator && '+,-,*,/'.includes(operatorSymbol)) {
-        setNum(operatorCacl(prevNum, num, prevOperator));
-      }
+    } else if (prevOperator && '+,-,*,/'.includes(operatorSymbol)) {
+      setNum(operatorCacl(prevNum, num, prevOperator));
     }
+    setPrevOperator(operatorSymbol);
     render();
     setPrevClicked(operatorSymbol);
   }
