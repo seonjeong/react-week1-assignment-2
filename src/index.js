@@ -21,25 +21,35 @@ function createElement(tagName, props, ...children) {
 }
 
 const createUseState = () => {
-  let value;
+  const values = [];
+  let cursor = 0;
+  const reset = () => {
+    cursor = 0;
+  };
   function useState(init) {
-    value = value || init;
+    const currentCursor = cursor;
+    values[currentCursor] = values[currentCursor] || init;
+
     const setValue = (newValue) => {
       if (typeof newValue === 'function') {
-        value = newValue(value);
+        values[currentCursor] = newValue(values[currentCursor]);
       } else {
-        value = newValue;
+        values[currentCursor] = newValue;
       }
     };
-    return [value, setValue];
+    cursor += 1;
+    return [values[currentCursor], setValue];
   }
-  return useState;
+
+  function render(element) {
+    reset();
+    document.getElementById('app').textContent = '';
+    document.getElementById('app').appendChild(element);
+  }
+  return { useState, reset, render };
 };
 
-const useState1 = createUseState();
-const useState2 = createUseState();
-const useState3 = createUseState();
-const useState4 = createUseState();
+const { useState, render } = createUseState();
 
 function operatorCacl(a, b, operator) {
   switch (operator) {
@@ -56,11 +66,11 @@ function operatorCacl(a, b, operator) {
   }
 }
 
-function render() {
-  const [num, setNum] = useState1(0);
-  const [prevNum, setPrevNum] = useState2(0);
-  const [prevOperator, setPrevOperator] = useState3('');
-  const [prevClicked, setPrevClicked] = useState4('');
+function renderElement() {
+  const [num, setNum] = useState(0);
+  const [prevNum, setPrevNum] = useState(0);
+  const [prevOperator, setPrevOperator] = useState('');
+  const [prevClicked, setPrevClicked] = useState('');
   function handleClick(clicked) {
     const operators = '+,-,*,/,=';
     if (operators.includes(clicked)) {
@@ -79,7 +89,7 @@ function render() {
       );
       setPrevNum(num);
     }
-    render();
+    render(renderElement());
     setPrevClicked(clicked);
   }
   const element = (
@@ -101,8 +111,7 @@ function render() {
     </div>
   );
 
-  document.getElementById('app').textContent = '';
-  document.getElementById('app').appendChild(element);
+  return element;
 }
 
-render();
+render(renderElement());
