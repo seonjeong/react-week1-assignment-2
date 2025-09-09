@@ -73,15 +73,15 @@ function render() {
   }
 
   function handleOperator(operatorSymbol) {
-    if (operatorSymbol === '' || operatorSymbol === '=') {
-      setNum(operatorCacl(prevNum, num, prevOperator));
-      setPrevNum(0);
-    } else if (prevOperator && '+,-,*,/'.includes(operatorSymbol)) {
+    if (operatorSymbol === '=' || (prevOperator && '+,-,*,/'.includes(operatorSymbol))) {
       setNum(operatorCacl(prevNum, num, prevOperator));
     }
     setPrevOperator(operatorSymbol);
     render();
     setPrevClicked(operatorSymbol);
+    if (operatorSymbol === '=') {
+      setPrevNum(0);
+    }
   }
   const element = (
     <div>
